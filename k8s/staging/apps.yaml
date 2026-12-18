@@ -1,0 +1,25 @@
+---
+# ArgoCD applications of the staging overlay: the main/master branch deploys to the
+# staging environment.
+# The ArgoCD platform reads this file and renders one ArgoCD Application per entry in
+# apps[]. See README.md, "ArgoCD deployment".
+
+# Must equal the repository name in lowercase, or rendering fails.
+namespace: PROJECT_NAME
+
+apps:
+  - name: frontend
+    # No repoURL: the chart comes from the platform's chart registry.
+    chart: frontend
+    version: ">=1.36.0"
+    valuesFile: values/frontend.yaml
+
+# Secrets from the platform's secret store (README.md, Secrets): each name is a key in the
+# project's store on this overlay's cluster and becomes a Secret of that name in the namespace.
+# Pull request previews read these too.
+externalSecrets: []
+
+# Only where the platform has no secret store: set to true once k8s/staging/secrets/ holds
+# SOPS-encrypted Secrets (README.md, Secrets in git).
+secrets:
+  enabled: false

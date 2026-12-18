@@ -1,0 +1,23 @@
+---
+# ArgoCD applications of the feature overlay: feature/*, hotfix/* and epic/* pull
+# requests deploy to pr-<N> environments.
+# The ArgoCD platform reads this file and renders one ArgoCD Application per entry in
+# apps[]. See README.md, "ArgoCD deployment".
+
+# Must equal the repository name in lowercase, or rendering fails.
+namespace: PROJECT_NAME
+
+apps:
+  - name: frontend
+    # No repoURL: the chart comes from the platform's chart registry.
+    chart: frontend
+    version: ">=1.36.0"
+    valuesFile: values/frontend.yaml
+
+# No externalSecrets here: previews run in staging's namespace and read the Secrets
+# k8s/staging/apps.yaml lists (README.md, Secrets).
+
+# Only where the platform has no secret store: set to true once k8s/feature/secrets/ holds
+# SOPS-encrypted Secrets (README.md, Secrets in git).
+secrets:
+  enabled: false
